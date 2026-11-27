@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InkPin｜桌面便签</title>
+<meta name="description" content="InkPin 是 macOS 和 Windows 上的本地 Markdown 便签。用快捷键记下待办和提醒，把便签贴在桌面，写完收进屏幕边缘。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111521" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://zhong0118.github.io/PinNote/">
+<link rel="icon" type="image/png" sizes="256x256" href="./media/inkpin-app-icon.png">
+<link rel="apple-touch-icon" href="./media/inkpin-app-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="InkPin">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="InkPin｜桌面便签">
+<meta property="og:description" content="用快捷键记下待办和提醒，把便签贴在桌面，写完收进屏幕边缘。支持 macOS 和 Windows。">
+<meta property="og:url" content="https://zhong0118.github.io/PinNote/">
+<meta property="og:image" content="https://zhong0118.github.io/PinNote/media/inkpin-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="InkPin 的像素图标、便签中心和桌面便签">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Apply the saved site theme before first paint.
+  try { var t = localStorage.getItem('pinnote-site-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
+<link rel="stylesheet" href="./site.css">
+<script type="module" src="./js/main.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></symbol>
+  <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="m14 10 7-7"/><path d="m3 21 7-7"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 6h18M7 12h10M10 18h4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+  <symbol id="i-file-down" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3 3 3-3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-notebook" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4M2 10h4M2 14h4M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+</svg>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="./" aria-label="InkPin 首页"><img src="./media/inkpin-app-icon.png" width="32" height="32" alt=""><span>InkPin</span></a>
+    <nav class="head-nav" aria-label="页面导航">
+      <a href="#capture">快速速记</a>
+      <a href="#experience">贴边演示</a>
+      <a href="#daily">便签中心</a>
+      <a href="#themes">外观</a>
+      <a href="#data">本地数据</a>
+    </nav>
+    <div class="head-actions">
+      <a class="guide-link" href="./guide/">指南</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="深色模式"><svg class="ic only-light" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic only-dark" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <a class="icon-btn head-github" href="https://github.com/Zhong0118/PinNote" aria-label="GitHub 上的 InkPin"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></a>
+      <a class="btn btn-small" href="#download">下载</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kind">本地 Markdown 桌面便签</p>
+        <h1 id="hero-title">InkPin</h1>
+        <p class="release-line"><a href="https://github.com/Zhong0118/PinNote/releases/tag/v1.4.0" data-release-version>1.4.0</a><span>macOS / Windows</span><span>开源</span></p>
+      </div>
+      <div class="hero-intro">
+        <p class="hero-tagline">便签放在手边<br>用完收进屏幕边缘</p>
+        <p class="lede">按快捷键记下待办和提醒。常用便签可以置顶，写完就收成贴边标签。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" id="hero-download" href="#download"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>下载 InkPin</span></a>
+          <a class="btn btn-quiet" href="./guide/">上手指南</a>
+        </div>
+      </div>
+    </div>
+    <figure class="hero-stage">
+      <a class="desk-shot" href="#experience" aria-label="体验便签贴边收纳">
+        <picture>
+          <source data-theme-source media="(prefers-color-scheme: dark)" srcset="./media/center-hero-dark.webp">
+          <img class="shot-center" src="./media/center-hero-light.webp" width="1440" height="990" alt="InkPin 1.4.0 便签中心的侧边栏和 Markdown 待办编辑器" fetchpriority="high" decoding="async">
+        </picture>
+        <picture>
+          <source data-theme-source media="(prefers-color-scheme: dark)" srcset="./media/note-plan-dark.webp">
+          <img class="shot-note" src="./media/note-plan-light.webp" width="640" height="612" alt="独立的桌面便签" decoding="async">
+        </picture>
+        <picture>
+          <source data-theme-source media="(prefers-color-scheme: dark)" srcset="./media/capsule-read-dark.webp">
+          <img class="shot-capsule" src="./media/capsule-read-light.webp" width="360" height="80" alt="收成胶囊的便签" decoding="async">
+        </picture>
+        <picture>
+          <source data-theme-source media="(prefers-color-scheme: dark)" srcset="./media/dock-handle-dark.webp">
+          <img class="shot-tab" src="./media/dock-handle-light.webp" width="60" height="192" alt="屏幕边缘的便签中心把手" decoding="async">
+        </picture>
+      </a>
+      <figcaption class="desk-caption">
+        <span>InkPin 桌面 · 1.4.0 实际界面</span>
+        <nav aria-label="探索 InkPin">
+          <a href="#capture">快速速记</a>
+          <a href="#experience">试试贴边收纳</a>
+          <a href="#themes">查看深浅色</a>
+        </nav>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="capture" class="section capture" aria-labelledby="capture-title">
+  <div class="wrap capture-grid">
+    <div class="capture-copy">
+      <h2 id="capture-title">想到就记</h2>
+      <p>从任何窗口按快捷键打开速记。输入一行，InkPin 会识别待办、标签和提醒。按 Enter 存入便签中心，也可以直接贴到桌面。</p>
+      <dl class="capture-keys">
+        <div><dt>Mac</dt><dd><kbd>⌘</kbd><kbd>⌥</kbd><kbd>Space</kbd></dd></div>
+        <div><dt>Windows</dt><dd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>Space</kbd></dd></div>
+      </dl>
+    </div>
+    <figure class="capture-figure">
+      <img class="only-light" src="./media/quick-light.webp" width="1060" height="292" alt="1.4.0 快速速记窗口，输入检查安装包后识别发布标签和 30 分钟提醒" loading="lazy" decoding="async">
+      <img class="only-dark" src="./media/quick-dark.webp" width="1060" height="292" alt="1.4.0 深色速记窗口，显示已识别的标签和提醒" loading="lazy" decoding="async">
+      <figcaption>设置提醒需要系统通知权限。权限关闭时，InkPin 仍会保存便签，并提示去哪里开启通知。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="experience" class="section" aria-labelledby="exp-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="exp-title">把便签贴到桌面</h2>
+      <p>试试把「本周计划」放到桌面、收成胶囊，或者拖去屏幕边缘。鼠标停在贴边标签上就能预览，点开可以继续写。</p>
+    </div>
+    <div class="exp-grid">
+      <ol class="steps" id="desk-steps" aria-label="演示步骤">
+        <li><button type="button" data-step="0"><b>在中心写下</b><span>新建便签，正文支持 Markdown 和待办。</span></button></li>
+        <li><button type="button" data-step="1"><b>放到桌面</b><span>成为独立窗口，可以置顶。它展开时由它负责编辑，中心只读。</span></button></li>
+        <li><button type="button" data-step="2"><b>收起</b><span>收成胶囊留在原位，或者贴到屏幕左右两侧。</span></button></li>
+        <li><button type="button" data-step="3"><b>悬停预览</b><span>指针停在标签上，弹出只读摘要和待办进度。</span></button></li>
+        <li><button type="button" data-step="4"><b>点开继续写</b><span>从边缘向内展开；再收起回到原来的槽位。</span></button></li>
+        <li><button type="button" data-step="5"><b>回到中心，或拖回桌面</b><span>收回中心；或者把标签向内拖离边缘，它会变回自由的胶囊。</span></button></li>
+      </ol>
+      <div class="desk-demo">
+        <div class="demo-bar">
+          <span class="demo-label">交互演示 · 网页模拟</span>
+          <div class="demo-bar-actions">
+            <button class="icon-btn small" type="button" data-step-prev aria-label="上一步"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <span class="step-count" data-step-count aria-live="polite">1 / 6</span>
+            <button class="icon-btn small" type="button" data-step-next aria-label="下一步"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+            <button class="text-btn" type="button" data-reset>重置演示</button>
+          </div>
+        </div>
+        <div class="desk" id="desk" data-hint="">
+          <div class="mini-center" id="mini-center" aria-label="便签中心（演示）">
+            <div class="mini-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>便签中心</span></div>
+            <div class="mini-body">
+              <ul class="mini-list" id="mini-list" aria-label="便签列表"></ul>
+              <div class="mini-editor" id="mini-editor" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="edge-rail left" aria-hidden="true"></div>
+          <div class="edge-rail right" aria-hidden="true"></div>
+          <div class="desk-note" id="desk-note" data-form="hidden" hidden>
+            <div class="dn-shell" aria-hidden="true"></div>
+            <div class="dn-expanded" data-face="expanded">
+              <div class="dn-title" data-drag>
+                <span class="dot" aria-hidden="true"></span>
+                <span class="dn-name">本周计划</span>
+                <button class="dn-btn pinned" type="button" aria-label="已置顶" aria-pressed="true" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></button>
+                <button class="dn-btn" type="button" data-act="collapse" aria-label="收成胶囊"><svg class="ic" aria-hidden="true"><use href="#i-shrink"/></svg></button>
+              </div>
+              <div class="dn-content md" data-note-body></div>
+            </div>
+            <div class="dn-capsule" data-face="capsule">
+              <span class="dot" aria-hidden="true"></span><span class="dn-name">本周计划</span>
+              <button class="dn-btn pinned" type="button" aria-label="已置顶" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></button>
+            </div>
+            <div class="dn-tab" data-face="tab"><span class="dn-tab-text">本周计划</span></div>
+          </div>
+          <div class="desk-preview" id="desk-preview" role="tooltip" hidden>
+            <b>本周计划</b>
+            <p data-preview-text></p>
+            <div class="pv-foot"><span data-preview-progress></span><span class="pv-open">打开编辑</span></div>
+          </div>
+          <p class="desk-hint" id="desk-hint" aria-live="polite"></p>
+        </div>
+        <div class="desk-actions" id="desk-actions" aria-label="便签操作"></div>
+        <p class="demo-note" id="desk-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="center-collapse" class="section section-tint" aria-labelledby="cc-title">
+  <div class="wrap cc-grid">
+    <div class="cc-copy">
+      <h2 id="cc-title">便签中心也能收起</h2>
+      <p>中心标题栏右上角有三个按钮：收起到左侧边缘、收起到右侧边缘、收起为小条。</p>
+      <img class="titlebar-shot only-light" src="./media/titlebar-light.webp" width="330" height="58" alt="便签中心标题栏右上角：浅色/深色开关、置顶、收起到左侧边缘、收起到右侧边缘、收起为小条" loading="lazy" decoding="async">
+      <img class="titlebar-shot only-dark" src="./media/titlebar-dark.webp" width="330" height="58" alt="便签中心标题栏（深色）：浅色/深色开关、置顶、收起到左侧、收起到右侧、收起为小条" loading="lazy" decoding="async">
+      <figure class="cc-real">
+        <img class="only-light" src="./media/dock-handle-light.webp" width="60" height="192" alt="收在右侧边缘的便签中心把手" loading="lazy" decoding="async">
+        <img class="only-dark" src="./media/dock-handle-dark.webp" width="60" height="192" alt="收在右侧边缘的便签中心把手（深色）" loading="lazy" decoding="async">
+        <img class="only-light" src="./media/dock-bar-light.webp" width="640" height="80" alt="收成小条的便签中心，显示当前便签「本周计划」以及新建和展开按钮" loading="lazy" decoding="async">
+        <img class="only-dark" src="./media/dock-bar-dark.webp" width="640" height="80" alt="收成小条的便签中心（深色）" loading="lazy" decoding="async">
+        <figcaption>实际的把手和小条</figcaption>
+      </figure>
+      <ul class="plain-list">
+        <li>边缘把手：点一下恢复到记住的尺寸和位置；沿边上下拖动可以换位置；向内明显拖出，窗口直接出现在指针下。</li>
+        <li>小条：一条紧凑横条，显示当前便签标题，可以新建便签或展开。</li>
+        <li>把中心窗口拖到屏幕左右边缘松手，也会收成把手。</li>
+      </ul>
+      <p class="fine"><span class="tag">仅 macOS</span> 收起时窗口缩小着飞进把手或小条，恢复时再放大回来。Windows 和开启「减少动态」时直接切换，没有这段动画。</p>
+    </div>
+    <div class="cc-demo">
+      <div class="demo-bar">
+        <span class="demo-label">交互演示 · 网页模拟</span>
+        <div class="demo-bar-actions">
+          <div class="seg" role="radiogroup" aria-label="演示平台">
+            <button type="button" role="radio" aria-checked="true" data-platform="mac">macOS</button>
+            <button type="button" role="radio" aria-checked="false" data-platform="win">Windows</button>
+          </div>
+          <button class="icon-btn small" type="button" id="cc-play" aria-label="暂停自动演示"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button>
+          <button class="icon-btn small" type="button" id="cc-replay" aria-label="从头播放"><svg class="ic" aria-hidden="true"><use href="#i-replay"/></svg></button>
+        </div>
+      </div>
+      <div class="screen" id="cc-screen">
+        <div class="cc-window" id="cc-window" aria-label="便签中心窗口（演示）">
+          <div class="cc-titlebar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="cc-title">本周计划</span>
+            <div class="cc-tools">
+              <button type="button" class="cc-btn" data-cc="left" aria-label="收起到左侧边缘"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+              <button type="button" class="cc-btn" data-cc="right" aria-label="收起到右侧边缘"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+              <button type="button" class="cc-btn" data-cc="bar" aria-label="收起为小条"><svg class="ic" aria-hidden="true"><use href="#i-shrink"/></svg></button>
+            </div>
+          </div>
+          <div class="cc-body" aria-hidden="true">
+            <div class="cc-side"><i></i><i></i><i></i><i></i></div>
+            <div class="cc-main"><b></b><i></i><i></i><i class="short"></i></div>
+          </div>
+        </div>
+        <button type="button" class="cc-handle" id="cc-handle" hidden aria-label="便签中心把手：点一下恢复，上下拖动换位置，向内拖出恢复到指针处"><svg class="ic" aria-hidden="true"><use href="#i-notebook"/></svg><span>便签</span></button>
+        <div class="cc-bar" id="cc-bar" hidden>
+          <svg class="ic" aria-hidden="true"><use href="#i-notebook"/></svg><b>便签中心</b><span>本周计划</span>
+          <button type="button" class="cc-btn" aria-label="新建便签（演示中不可用）" disabled><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <button type="button" class="cc-btn" data-cc="restore" aria-label="展开便签中心"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></button>
+        </div>
+      </div>
+      <p class="demo-note" id="cc-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="daily" class="section" aria-labelledby="daily-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="daily-title">用便签中心整理</h2>
+      <p>搜索标题、正文和标签，在标签页之间切换。试着搜「官网」，或者勾掉一项待办。</p>
+    </div>
+    <div class="app-demo">
+      <div class="demo-bar">
+        <span class="demo-label">交互演示 · 按真实界面重绘，示例数据</span>
+        <div class="demo-bar-actions"><button class="text-btn" type="button" data-reset>重置演示</button></div>
+      </div>
+      <div class="app" id="app">
+        <aside class="app-side">
+          <label class="app-search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="sr">搜索标题、正文和标签</span><input id="app-search" type="search" placeholder="搜索便签" autocomplete="off"></label>
+          <div class="app-scope">
+            <div class="seg" role="radiogroup" aria-label="列表范围">
+              <button type="button" role="radio" aria-checked="true" data-scope="all">全部便签</button>
+              <button type="button" role="radio" aria-checked="false" data-scope="desktop">桌面便签</button>
+            </div>
+            <button type="button" class="icon-btn small" id="app-filter-btn" aria-expanded="false" aria-controls="app-filters" aria-label="快速筛选"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg></button>
+          </div>
+          <div class="app-filters" id="app-filters" hidden>
+            <p class="sr">多个条件同时满足才显示</p>
+            <div class="chip-row" id="app-filter-chips"></div>
+          </div>
+          <div class="app-active-filters" id="app-active-filters"></div>
+          <ul class="app-list" id="app-list" aria-label="便签列表"></ul>
+        </aside>
+        <div class="app-main">
+          <div class="app-tabs" role="tablist" id="app-tabs" aria-label="工作标签页"></div>
+          <div class="app-editor" id="app-editor"></div>
+        </div>
+      </div>
+      <dl class="legend">
+        <div><dt>工作标签页</dt><dd>把这几天常用的便签留在标签页，关掉标签页后仍能在列表里找到。</dd></div>
+        <div><dt>标签</dt><dd>标题下的 #工作、#官网 是内容标签，用来筛选，最多 12 个。</dd></div>
+        <div><dt>提醒</dt><dd>每张便签可设一个一次性提醒。</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="themes" class="section" aria-labelledby="themes-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="themes-title">方格纸和像素控件</h2>
+      <p>1.4.0 用方角选框、像素待办和进度条标出当前状态。点阵纸纹可以关闭，深浅色也能跟随系统。Mac 上还可调节窗口的毛玻璃透明度。</p>
+    </div>
+    <div class="theme-compare">
+      <figure><img src="./media/center-hero-light.webp" width="1440" height="990" alt="浅色主题的 InkPin 1.4.0 便签中心" loading="lazy" decoding="async"><figcaption>浅色</figcaption></figure>
+      <figure><img src="./media/center-hero-dark.webp" width="1440" height="990" alt="深色主题的 InkPin 1.4.0 便签中心" loading="lazy" decoding="async"><figcaption>深色</figcaption></figure>
+    </div>
+    <div class="theme-details">
+      <div class="swatches" aria-label="便签颜色">
+        <span style="--sw:#ffffff">纯白</span><span style="--sw:#bce4d1">薄荷</span><span style="--sw:#f2c9c5">浅粉</span><span style="--sw:#c1dcf7">浅蓝</span><span style="--sw:#ddcef0">淡紫</span><span style="--sw:#454545">深色</span><span class="custom" style="--sw:conic-gradient(#ef4444,#f59e0b,#22c55e,#3b82f6,#a855f7,#ef4444)">自定义</span>
+      </div>
+      <div class="note-pair">
+        <img class="only-light" src="./media/note-plan-light.webp" width="640" height="612" alt="浅色主题下的独立桌面便签「本周发布清单」" loading="lazy" decoding="async">
+        <img class="only-dark" src="./media/note-plan-dark.webp" width="640" height="612" alt="深色模式下的同一张桌面便签" loading="lazy" decoding="async">
+        <p class="fine">一张便签可以单独选纸色。换成深色模式时，InkPin 会保留每张便签的颜色。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="data" class="section" aria-labelledby="data-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="data-title">找回旧内容，带走全部便签</h2>
+      <p>便签保存在这台电脑。需要换电脑时，可导出 Markdown 或备份整个数据目录。</p>
+    </div>
+    <div class="data-grid">
+      <dl class="data-list">
+        <div class="data-row"><dt><svg class="ic" aria-hidden="true"><use href="#i-archive"/></svg>归档</dt><dd>收起用完但还想留着的便签。会被导出、计入统计，提醒暂停，随时恢复。</dd></div>
+        <div class="data-row"><dt><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>回收站</dt><dd>删除前的缓冲。默认 30 天后自动永久删除，可以改成 60 天、90 天或永不。自动清空在每日备份之后进行。</dd></div>
+        <div class="data-row"><dt><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>历史版本</dt><dd>停下 10 分钟以上再继续编辑时，保留之前的内容。每张便签最多 20 个版本；恢复前，当前内容也会存成一个版本。</dd></div>
+        <div class="data-row"><dt><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg>自动备份</dt><dd>应用运行时每天备份一次全部便签（内容没变就不备份），保留最近 14 份。恢复前先把当前内容另存一份，再替换并重启。</dd></div>
+        <div class="data-row"><dt><svg class="ic" aria-hidden="true"><use href="#i-file-down"/></svg>导出 Markdown</dt><dd>导出一张，或导出全部：新建一个文件夹，每张便签一个 .md 文件，归档的放在「归档」子文件夹，回收站不导出。</dd></div>
+      </dl>
+      <figure class="data-fig">
+        <img src="./media/settings-data.webp" width="1440" height="859" alt="InkPin 1.4.0 设置的数据与更新页，提供导出、备份和恢复入口" loading="lazy" decoding="async">
+        <figcaption>在「数据与更新」里，可以打开数据目录或手动备份。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="activity" class="section section-tint" aria-labelledby="act-title">
+  <div class="wrap act-grid">
+    <div class="act-copy">
+      <h2 id="act-title">记录概览</h2>
+      <p>中心左下角的图表按钮打开它：便签数、近 7 天编辑、本月完成的待办、连续记录天数，以及最近 20 周的热力图。它只统计这台电脑上的编辑、新建和完成次数，不是评分，也不上传。</p>
+      <p class="fine">点一个格子，看那天动过哪些便签。下面是示例数据，和上面几张示例便签对应。</p>
+    </div>
+    <div class="heat-demo">
+      <div class="heat-stats" id="heat-stats"></div>
+      <div class="heat-wrap">
+        <div class="heat-days" aria-hidden="true"><span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span>日</span></div>
+        <div class="heat" id="heat" role="group" aria-label="最近 20 周的本地活动（示例）。用方向键切换日期"></div>
+      </div>
+      <div class="heat-legend" aria-hidden="true">少<i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i>多</div>
+      <div class="heat-day" id="heat-day" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="section section-ink" aria-labelledby="dl-title">
+  <div class="wrap dl-grid">
+    <div class="dl-copy">
+      <h2 id="dl-title">下载 InkPin</h2>
+      <p data-release-summary>1.4.0 · macOS 通用版和 Windows x64</p>
+      <div class="seg seg-inverse" role="tablist" aria-label="选择平台">
+        <button type="button" role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="true" data-platform-tab="mac">macOS</button>
+        <button type="button" role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false" tabindex="-1" data-platform-tab="win">Windows</button>
+      </div>
+      <p class="fine" data-platform-detect></p>
+      <a class="text-link" href="./guide/#installation">安装和升级指南</a>
+    </div>
+    <div class="dl-panels">
+      <div class="platform-panels">
+        <div class="dl-panel" role="tabpanel" id="panel-mac" aria-labelledby="tab-mac">
+          <a class="dl-file primary" data-asset="dmg" href="https://github.com/Zhong0118/PinNote/releases/download/v1.4.0/InkPin_1.4.0_universal.dmg">
+            <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>
+            <span><b>通用 DMG 安装包</b><small>Apple Silicon 和 Intel 通用 · 打开后拖进「应用程序」</small></span>
+            <em data-asset-meta>12.9 MB</em>
+          </a>
+          <div class="brew">
+            <p>Homebrew 安装</p>
+            <div class="cmd"><code id="brew-cmd">brew install --cask zhong0118/tap/pinnote</code><button class="copy-btn" type="button" data-copy="#brew-cmd"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button></div>
+            <p>从旧版升级（先运行 <code>brew update</code>）</p>
+            <div class="cmd"><code id="brew-upgrade">brew upgrade --cask --greedy zhong0118/tap/pinnote</code><button class="copy-btn" type="button" data-copy="#brew-upgrade"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button></div>
+            <p class="fine"><code>pinnote</code> 是 InkPin 的 Homebrew 安装名。如果 Homebrew 要求信任配方，运行 <code>brew trust --cask zhong0118/tap/pinnote</code>。</p>
+            <p class="sr" id="copy-status" role="status"></p>
+          </div>
+          <p class="fine">macOS 安装包使用 ad-hoc 签名，没有做 Apple 公证，第一次打开时系统会拦一下，处理方法见 <a href="#faq-mac">常见问题</a>。</p>
+        </div>
+        <div class="dl-panel" role="tabpanel" id="panel-win" aria-labelledby="tab-win" hidden>
+          <a class="dl-file primary" data-asset="exe" href="https://github.com/Zhong0118/PinNote/releases/download/v1.4.0/PinNote_1.4.0_x64-setup.exe">
+            <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>
+            <span><b>安装程序 EXE</b><small>Windows x64 · 推荐</small></span>
+            <em data-asset-meta>3.7 MB</em>
+          </a>
+          <a class="dl-file" data-asset="msi" href="https://github.com/Zhong0118/PinNote/releases/download/v1.4.0/PinNote_1.4.0_x64_en-US.msi">
+            <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>
+            <span><b>MSI 安装包</b><small>Windows x64 · 适合统一部署</small></span>
+            <em data-asset-meta>5.3 MB</em>
+          </a>
+          <p class="fine">需要系统带有 WebView2（Windows 10 和 11 一般已经自带）。</p>
+        </div>
+      </div>
+      <noscript><p><a href="https://github.com/Zhong0118/PinNote/releases/latest">下载 Windows 版</a></p></noscript>
+      <a class="text-link" href="https://github.com/Zhong0118/PinNote/releases/latest">全部安装包和更新说明<svg class="ic" aria-hidden="true"><use href="#i-external"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section id="ai" class="section integration" aria-labelledby="ai-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="ai-title">本地 MCP</h2>
+      <p>InkPin 可连接你配置的 MCP 客户端。集成默认关闭，开启后默认只读。客户端读取的内容由该客户端处理。</p>
+    </div>
+    <details class="integration-demo">
+      <summary>查看权限演示与工具列表</summary>
+      <div class="ai-grid">
+        <div class="ai-demo">
+          <div class="demo-bar">
+            <span class="demo-label">权限演示 · 使用示例便签</span>
+            <div class="demo-bar-actions"><button class="text-btn" type="button" data-reset>重置演示</button></div>
+          </div>
+          <div class="ai-perm" aria-label="InkPin 设置 → 集成（演示）">
+            <label class="switch-row"><span>启用本地 MCP</span><input type="checkbox" role="switch" id="mcp-enabled"></label>
+            <label class="switch-row"><span>允许 agent 修改便签</span><input type="checkbox" role="switch" id="mcp-write"></label>
+            <p class="fine">读写范围：普通便签（归档和回收站不在范围内）</p>
+          </div>
+          <div class="chat" id="ai-chat" aria-live="polite"></div>
+          <div class="ai-actions"><button class="btn btn-primary" type="button" id="ai-next">发送请求</button></div>
+        </div>
+        <aside class="ai-side">
+          <h3>实际提供的工具</h3>
+          <p class="fine"><a href="https://github.com/Zhong0118/PinNote/blob/main/scripts/pinnote-mcp.mjs">查看集成脚本源码</a></p>
+          <div class="tool-group">
+            <h4>启用后即可用</h4>
+            <ul class="tools"><li><code>search_notes</code>搜索标题和正文</li><li><code>read_note</code>读取一张便签和它的版本号</li></ul>
+          </div>
+          <div class="tool-group">
+            <h4>需要写入权限</h4>
+            <ul class="tools">
+              <li><code>create_note</code>新建在中心，不打开窗口</li>
+              <li><code>append_note</code>在末尾追加</li>
+              <li><code>update_note</code>修改标题或正文</li>
+              <li><code>archive_note</code><code>trash_note</code><code>restore_note</code>归档、移到回收站、恢复</li>
+              <li><code>set_reminder</code><code>cancel_reminder</code>设置或取消提醒</li>
+              <li><code>open_note</code>在桌面打开（只在你明确要求时）</li>
+            </ul>
+          </div>
+          <p class="fine">写入时要带上读到的版本号，便签在此期间被改过就会拒绝。每次 agent 修改都会记在设置里，可以撤销或恢复到修改前的版本。</p>
+          <img class="settings-shot" src="./media/settings-integration.webp" width="1440" height="859" alt="InkPin 1.4.0 设置中的本地 MCP 权限" loading="lazy" decoding="async">
+          <a class="text-link" href="https://github.com/Zhong0118/PinNote/blob/main/docs/usage.md#本地-mcp">配置 MCP 客户端<svg class="ic" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </aside>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="faq" class="section" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <h2 id="faq-title">常见问题</h2>
+    <div class="faq">
+      <details><summary>便签会同步到其他电脑吗？</summary><p>便签保存在当前电脑。想换电脑时，可以导出 Markdown，或在退出应用后复制整个数据目录。</p></details>
+      <details><summary>数据存在哪里？</summary><p>在系统的应用数据目录里，macOS 是 <code>~/Library/Application Support/com.pinnote.app</code>，Windows 是 <code>%APPDATA%\com.pinnote.app</code>。在「设置 → 数据与更新 → 数据目录」可以直接打开。</p></details>
+      <details><summary>怎么导出和恢复？</summary><p>「设置 → 数据与更新」里可以导出全部便签为 Markdown 文件，也可以立即备份，或从最近 14 份自动备份中选一份恢复。单张便签的旧内容在更多菜单的「历史版本」里。</p></details>
+      <details><summary>提醒什么时候会响？</summary><p>请允许系统通知，并让 InkPin 在后台运行。关掉便签中心后应用仍在托盘里。完全退出期间到期的提醒，会在下次启动时补发一次。</p></details>
+      <details><summary>MCP 默认开着吗？</summary><p>没有。本地 MCP 默认关闭；在「设置 → 集成」启用后，默认只读，只能读普通便签。追加、修改、归档、设置提醒等操作需要你再打开「允许 agent 修改便签」。服务只监听本机 127.0.0.1。</p></details>
+      <details id="faq-mac"><summary>macOS 提示无法验证开发者，怎么办？</summary><p>InkPin 的 macOS 安装包尚未通过 Apple 公证。遇到拦截时，可在「系统设置 → 隐私与安全性」找到 InkPin，点「仍要打开」。</p></details>
+      <details><summary>共享屏幕时能把便签藏起来吗？</summary><p>可以在「设置 → 窗口与便签」打开「共享屏幕时隐藏」，InkPin 会请求系统隐藏便签窗口。Windows 上可靠；macOS 上取决于录制软件，基于 ScreenCaptureKit 的较新工具仍可能录到，开会前最好先试一次。</p></details>
+      <details><summary>怎么更新？</summary><p>手动安装的用户可以从托盘菜单选择「检查更新」。通过 Homebrew 安装的用户可以运行上面的升级命令。1.4.0 起 macOS 应用名为 InkPin，仍使用原来的数据目录。</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <div class="foot-brand"><img src="./media/inkpin-app-icon.png" width="24" height="24" alt="">InkPin <span class="fine">MIT 许可</span></div>
+    <nav class="foot-nav" aria-label="项目链接">
+      <a href="https://github.com/Zhong0118/PinNote">GitHub</a>
+      <a href="https://github.com/Zhong0118/PinNote/releases/latest">版本记录</a>
+      <a href="./guide/">使用指南</a>
+      <a href="https://github.com/Zhong0118/PinNote/issues">反馈问题</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
